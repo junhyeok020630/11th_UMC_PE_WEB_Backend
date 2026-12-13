@@ -19,6 +19,8 @@ COPY --from=builder --chown=spring:spring /workspace/build/libs/app.jar ./app.ja
 
 USER spring:spring
 
+ENV SPRING_PROFILES_ACTIVE=prod
+ENV MANAGEMENT_SERVER_ADDRESS=0.0.0.0
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=65.0", "-jar", "/app/app.jar"]
